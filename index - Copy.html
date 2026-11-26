@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>งานศิลปหัตถกรรมนักเรียน ครั้งที่ 74 ปีการศึกษา 2569 - กลุ่มโรงเรียนไร่ขิงพัฒนา</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;600;700&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #040914;
+      --bg-royal: #091a36;
+      --gold-light: #fff0b3;
+      --gold-main: #d4af37;
+      --gold-deep: #997316;
+      --tech-cyan: #5ce1ff;
+      --text-main: #f8f5ec;
+      --text-muted: #dfd7c2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 45%, #143469 0%, var(--bg-royal) 50%, var(--bg-deep) 100%);
+      font-family: 'Noto Sans Thai', sans-serif;
+      color: var(--text-main);
+      text-rendering: optimizeLegibility;
+    }
+
+    /* Layer 1: เส้นวงจรดิจิทัลและอนุภาคทองคำ */
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Layer 2: กรอบเส้นทองและมุมตกแต่ง */
+    .chrome-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+
+    .chrome-overlay.ambient-clean {
+      opacity: 0;
+    }
+
+    .heritage-frame {
+      position: fixed;
+      inset: 24px;
+      border: 1px solid rgba(212, 175, 55, 0.34);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .heritage-frame::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px dashed rgba(92, 225, 255, 0.16);
+      pointer-events: none;
+    }
+
+    .corner-ornament {
+      position: fixed;
+      width: 72px;
+      height: 72px;
+      border-color: var(--gold-main);
+      opacity: 0.75;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .corner-tl { top: 24px; left: 24px; border-top: 3px solid; border-left: 3px solid; }
+    .corner-tr { top: 24px; right: 24px; border-top: 3px solid; border-right: 3px solid; }
+    .corner-bl { bottom: 24px; left: 24px; border-bottom: 3px solid; border-left: 3px solid; }
+    .corner-br { bottom: 24px; right: 24px; border-bottom: 3px solid; border-right: 3px solid; }
+
+    /* Layer 10: เนื้อหาหลัก จัดกึ่งกลางสมดุลทุกแกน */
+    .stage {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 32px;
+      gap: clamp(12px, 2vh, 22px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .stage.hidden {
+      opacity: 0;
+      transform: scale(0.96);
+      pointer-events: none;
+    }
+
+    .group-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 240, 179, 0.5);
+      background: rgba(8, 23, 48, 0.72);
+      box-shadow: 0 0 24px rgba(92, 225, 255, 0.14);
+      font-size: clamp(1rem, 1.8vw, 1.35rem);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--gold-light);
+      text-shadow: 0 0 16px rgba(212, 175, 55, 0.35);
+    }
+
+    .event-title {
+      font-size: clamp(1.9rem, 3.9vw, 3.3rem);
+      font-weight: 700;
+      line-height: 1.28;
+      background: linear-gradient(180deg, #fff7d4 0%, #e6be53 52%, #a87b19 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 22px rgba(212, 175, 55, 0.28));
+      max-width: 1120px;
+    }
+
+    .title-main {
+      display: block;
+    }
+
+    .title-edition {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.86em;
+      letter-spacing: 0.02em;
+    }
+
+    .gold-divider {
+      width: min(360px, 52vw);
+      height: 1.5px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(92, 225, 255, 0.45) 22%,
+        rgba(255, 240, 179, 0.95) 50%,
+        rgba(92, 225, 255, 0.45) 78%,
+        transparent 100%
+      );
+      margin: 2px 0;
+    }
+
+    .event-motto {
+      font-size: clamp(1.05rem, 1.95vw, 1.5rem);
+      font-weight: 400;
+      line-height: 1.6;
+      color: var(--text-muted);
+      max-width: 860px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
+    }
+
+    .motto-line {
+      display: block;
+    }
+
+    /* ปุ่มเปิดงานตรงกลาง */
+    .trigger-wrapper {
+      position: relative;
+      margin-top: clamp(14px, 2.6vh, 30px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 244px;
+      height: 244px;
+    }
+
+    .pulse-ring {
+      position: absolute;
+      width: 204px;
+      height: 204px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(212, 175, 55, 0.58);
+      animation: pulseExpand 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+      pointer-events: none;
+    }
+
+    .pulse-ring:nth-child(2) {
+      animation-delay: 1.4s;
+      border-color: rgba(92, 225, 255, 0.35);
+    }
+
+    @keyframes pulseExpand {
+      0% {
+        transform: scale(0.96);
+        opacity: 0.85;
+      }
+      100% {
+        transform: scale(1.58);
+        opacity: 0;
+      }
+    }
+
+    .rotating-halo {
+      position: absolute;
+      width: 236px;
+      height: 236px;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        rgba(255, 240, 179, 0.92) 45deg,
+        transparent 95deg,
+        rgba(92, 225, 255, 0.58) 185deg,
+        transparent 240deg,
+        rgba(212, 175, 55, 0.82) 325deg,
+        transparent 360deg
+      );
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+      animation: spinSlow 14s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes spinSlow {
+      to { transform: rotate(360deg); }
+    }
+
+    #openBtn {
+      position: relative;
+      z-index: 2;
+      width: 196px;
+      height: 196px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 240, 179, 0.82);
+      background: radial-gradient(circle at 35% 28%, #ffe999 0%, #d4af37 42%, #7d590d 95%);
+      box-shadow:
+        0 0 35px rgba(212, 175, 55, 0.55),
+        0 0 80px rgba(212, 175, 55, 0.25),
+        inset 0 2px 10px rgba(255, 255, 255, 0.65);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #openBtn:hover {
+      transform: scale(1.04);
+      box-shadow:
+        0 0 48px rgba(255, 233, 153, 0.82),
+        0 0 100px rgba(212, 175, 55, 0.38),
+        inset 0 2px 14px rgba(255, 255, 255, 0.8);
+    }
+
+    #openBtn:active {
+      transform: scale(0.95);
+    }
+
+    .btn-main-text {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #150e02;
+      text-shadow: 0 1px 0 rgba(255, 248, 214, 0.7);
+      line-height: 1.2;
+    }
+
+    .btn-sub-text {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: #2b1d03;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    .hint-text {
+      margin-top: 4px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: rgba(248, 245, 236, 0.72);
+      letter-spacing: 0.03em;
+    }
+
+    /* Layer 20: หน้าจอ Countdown 3 - 2 - 1 */
+    .countdown-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 24px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.18) 0%, rgba(4, 9, 20, 0.84) 75%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .countdown-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .countdown-number {
+      font-family: 'Cinzel', 'Noto Sans Thai', sans-serif;
+      font-size: clamp(6rem, 22vw, 15rem);
+      font-weight: 700;
+      line-height: 1;
+      background: linear-gradient(180deg, #ffffff 0%, #ffe680 45%, #c99722 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 40px rgba(255, 224, 102, 0.75));
+      transform: scale(0.65);
+      opacity: 0;
+    }
+
+    .countdown-number.pop {
+      animation: countPop 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes countPop {
+      0% {
+        opacity: 0;
+        transform: scale(0.55);
+      }
+      35% {
+        opacity: 1;
+        transform: scale(1.08);
+      }
+      85% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(1.18);
+      }
+    }
+
+    .countdown-caption {
+      font-size: clamp(1rem, 2vw, 1.45rem);
+      line-height: 1.5;
+      letter-spacing: 0.06em;
+      color: var(--gold-light);
+      text-shadow: 0 0 18px rgba(212, 175, 55, 0.5);
+    }
+
+    /* Layer 25: ตัวเล่น VDO เปิดงาน (กรณีเลือกฝังวิดีโอ) */
+    #openingVideo {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 25;
+      background: #000;
+      display: none;
+    }
+
+    /* Layer 30: แสงวาร์ป / แฟลชสว่างวาบตอนจบ Countdown */
+    .flash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      background: radial-gradient(circle, #ffffff 0%, #fff3bd 48%, rgba(212, 175, 55, 0.9) 85%, rgba(92, 225, 255, 0.45) 100%);
+      opacity: 0;
+      transform: scale(1);
+      pointer-events: none;
+    }
+
+    .flash-screen.burst {
+      animation: warpFlashOut 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes warpFlashOut {
+      0% {
+        opacity: 1;
+        transform: scale(0.96);
+      }
+      22% {
+        opacity: 1;
+        transform: scale(1.06);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(1.18);
+      }
+    }
+
+    /* โซนแตะมุมลับบน iPad (มุมล่างซ้าย = เปิดงาน / มุมล่างขวา = รีเซ็ต) */
+    .secret-zone {
+      position: fixed;
+      bottom: 0;
+      width: 120px;
+      height: 120px;
+      z-index: 45;
+      background: transparent;
+      touch-action: manipulation;
+    }
+
+    .secret-open { left: 0; }
+    .secret-reset { right: 0; }
+
+    /* Layer 40: ปุ่มควบคุมสำหรับทีมงาน */
+    .staff-controls {
+      position: fixed;
+      top: 36px;
+      right: 38px;
+      z-index: 40;
+      display: flex;
+      gap: 8px;
+      opacity: 0.22;
+      transition: opacity 0.25s ease;
+    }
+
+    .staff-controls:hover {
+      opacity: 1;
+    }
+
+    .staff-btn {
+      background: rgba(11, 29, 58, 0.88);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: var(--gold-light);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .staff-btn:hover {
+      background: rgba(212, 175, 55, 0.22);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fxCanvas"></canvas>
+
+  <div class="chrome-overlay" id="chromeOverlay">
+    <div class="heritage-frame"></div>
+    <div class="corner-ornament corner-tl"></div>
+    <div class="corner-ornament corner-tr"></div>
+    <div class="corner-ornament corner-bl"></div>
+    <div class="corner-ornament corner-br"></div>
+  </div>
+
+  <!-- ปุ่มลับแตะ 2 ครั้งติดกันบน iPad -->
+  <div class="secret-zone secret-open" id="secretOpenZone" aria-hidden="true"></div>
+  <div class="secret-zone secret-reset" id="secretResetZone" aria-hidden="true"></div>
+
+  <div class="staff-controls">
+    <button class="staff-btn" id="fullscreenBtn" title="เข้า/ออก เต็มจอ (F)">Fullscreen [F]</button>
+    <button class="staff-btn" id="resetBtn" title="รีเซ็ตหน้าจอ (R)">Reset [R]</button>
+  </div>
+
+  <!-- หน้าหลักก่อนประธานกด -->
+  <main class="stage" id="mainStage">
+    <div class="group-badge" id="groupBadge">กลุ่มโรงเรียนไร่ขิงพัฒนา</div>
+    <h1 class="event-title" id="eventTitle">
+      <span class="title-main">งานศิลปหัตถกรรมนักเรียน</span>
+      <span class="title-edition">ครั้งที่ 74 ปีการศึกษา 2569</span>
+    </h1>
+    <div class="gold-divider"></div>
+    <p class="event-motto" id="eventMotto">
+      <span class="motto-line">“วิชาชีพสร้างงาน วิชาการสร้างฝัน</span>
+      <span class="motto-line">เทคโนโลยีก้าวทัน ยึดมั่นพระราชปณิธาน”</span>
+    </p>
+
+    <div class="trigger-wrapper">
+      <div class="pulse-ring"></div>
+      <div class="pulse-ring"></div>
+      <div class="rotating-halo"></div>
+      <button id="openBtn" type="button" aria-label="กดเพื่อเปิดงาน">
+        <span class="btn-main-text">เปิดงาน</span>
+        <span class="btn-sub-text">TOUCH TO START</span>
+      </button>
+    </div>
+
+    <p class="hint-text">ขอเรียนเชิญท่านประธานแตะที่ปุ่มสีทองเพื่อเริ่มต้นพิธีเปิดงาน</p>
+  </main>
+
+  <!-- หน้าจอ Countdown -->
+  <div class="countdown-overlay" id="countdownOverlay">
+    <div class="countdown-number" id="countdownNumber">3</div>
+    <div class="countdown-caption" id="countdownCaption">งานศิลปหัตถกรรมนักเรียน ครั้งที่ 74 • กลุ่มโรงเรียนไร่ขิงพัฒนา</div>
+  </div>
+
+  <!-- วิดีโอเปิดงาน (กรณีเลือกฝังวิดีโอ) -->
+  <video id="openingVideo" playsinline></video>
+
+  <!-- แสงวาร์ป / แฟลชสว่างวาบตอนจบ Countdown -->
+  <div class="flash-screen" id="flashScreen"></div>
+
+  <script>
+    const CONFIG = {
+      groupBadge: "กลุ่มโรงเรียนไร่ขิงพัฒนา",
+      titleMain: "งานศิลปหัตถกรรมนักเรียน",
+      titleEdition: "ครั้งที่ 74 ปีการศึกษา 2569",
+      mottoLine1: "“วิชาชีพสร้างงาน วิชาการสร้างฝัน",
+      mottoLine2: "เทคโนโลยีก้าวทัน ยึดมั่นพระราชปณิธาน”",
+      hintText: "ขอเรียนเชิญท่านประธานแตะที่ปุ่มสีทองเพื่อเริ่มต้นพิธีเปิดงาน",
+      countdownCaption: "งานศิลปหัตถกรรมนักเรียน ครั้งที่ 74 • กลุ่มโรงเรียนไร่ขิงพัฒนา",
+      countdownFrom: 3,
+      stepIntervalMs: 950,
+      doubleTapWindowMs: 420, // ระยะเวลาสูงสุดระหว่างการแตะ 2 ครั้งติดกันบน iPad
+      videoSrc: ""
+    };
+
+    document.getElementById("groupBadge").textContent = CONFIG.groupBadge;
+    document.getElementById("eventTitle").innerHTML = `
+      <span class="title-main">${CONFIG.titleMain}</span>
+      <span class="title-edition">${CONFIG.titleEdition}</span>
+    `;
+    document.getElementById("eventMotto").innerHTML = `
+      <span class="motto-line">${CONFIG.mottoLine1}</span>
+      <span class="motto-line">${CONFIG.mottoLine2}</span>
+    `;
+    document.querySelector(".hint-text").textContent = CONFIG.hintText;
+    document.getElementById("countdownCaption").textContent = CONFIG.countdownCaption;
+
+    const chromeOverlay = document.getElementById("chromeOverlay");
+    const mainStage = document.getElementById("mainStage");
+    const openBtn = document.getElementById("openBtn");
+    const countdownOverlay = document.getElementById("countdownOverlay");
+    const countdownNumber = document.getElementById("countdownNumber");
+    const flashScreen = document.getElementById("flashScreen");
+    const openingVideo = document.getElementById("openingVideo");
+    const resetBtn = document.getElementById("resetBtn");
+    const fullscreenBtn = document.getElementById("fullscreenBtn");
+    const secretOpenZone = document.getElementById("secretOpenZone");
+    const secretResetZone = document.getElementById("secretResetZone");
+
+    if (CONFIG.videoSrc) {
+      openingVideo.src = CONFIG.videoSrc;
+      openingVideo.load();
+    }
+
+    const canvas = document.getElementById("fxCanvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    let shockwaves = [];
+    let circuitLines = [];
+    let energyPulses = [];
+    let isAmbientOnly = false;
+
+    function buildCircuitNetwork() {
+      circuitLines = [];
+      const w = canvas.width;
+      const h = canvas.height;
+      const cx = w * 0.5;
+      const cy = h * 0.62;
+
+      const sides = [-1, 1];
+      const rows = 7;
+
+      sides.forEach((dir) => {
+        for (let i = 0; i < rows; i++) {
+          const ratio = (i + 0.5) / rows;
+          const startY = h * (0.16 + ratio * 0.68);
+          const startX = dir === -1 ? 48 : w - 48;
+          const midX1 = dir === -1 ? w * (0.15 + (i % 3) * 0.045) : w * (0.85 - (i % 3) * 0.045);
+          const elbowY = startY + (startY < cy ? 38 : -38);
+          const endX = cx + dir * (165 + (i % 2) * 32);
+          const endY = cy + (ratio - 0.5) * 130;
+
+          const points = [
+            { x: startX, y: startY },
+            { x: midX1, y: startY },
+            { x: midX1 + dir * 34, y: elbowY },
+            { x: endX, y: endY }
+          ];
+
+          circuitLines.push({
+            points,
+            phase: Math.random() * Math.PI * 2,
+            isGold: i % 2 === 0
+          });
+        }
+      });
+    }
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      buildCircuitNetwork();
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    class EnergyPulse {
+      constructor(line, speed = 0.012, boost = false) {
+        this.line = line;
+        this.t = 0;
+        this.speed = boost ? speed * 2.4 : speed;
+        this.boost = boost;
+      }
+
+      update() {
+        this.t += this.speed;
+        return this.t <= 1;
+      }
+
+      getPointAt(t) {
+        const pts = this.line.points;
+        const segments = pts.length - 1;
+        const scaled = t * segments;
+        const idx = Math.min(Math.floor(scaled), segments - 1);
+        const localT = scaled - idx;
+        const p0 = pts[idx];
+        const p1 = pts[idx + 1];
+        return {
+          x: p0.x + (p1.x - p0.x) * localT,
+          y: p0.y + (p1.y - p0.y) * localT
+        };
+      }
+
+      draw() {
+        const pos = this.getPointAt(this.t);
+        const tailPos = this.getPointAt(Math.max(0, this.t - (this.boost ? 0.16 : 0.09)));
+
+        ctx.save();
+        const grad = ctx.createLinearGradient(tailPos.x, tailPos.y, pos.x, pos.y);
+        if (this.line.isGold || this.boost) {
+          grad.addColorStop(0, "rgba(212, 175, 55, 0)");
+          grad.addColorStop(1, "rgba(255, 240, 179, 0.95)");
+          ctx.shadowColor = "rgba(255, 224, 102, 0.9)";
+        } else {
+          grad.addColorStop(0, "rgba(92, 225, 255, 0)");
+          grad.addColorStop(1, "rgba(130, 238, 255, 0.85)");
+          ctx.shadowColor = "rgba(92, 225, 255, 0.8)";
+        }
+
+        ctx.beginPath();
+        ctx.moveTo(tailPos.x, tailPos.y);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = this.boost ? 3.5 : 2.2;
+        ctx.shadowBlur = this.boost ? 16 : 10;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, this.boost ? 4 : 2.6, 0, Math.PI * 2);
+        ctx.fillStyle = "#ffffff";
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function drawCircuitNetwork(time) {
+      if (isAmbientOnly) return;
+
+      circuitLines.forEach((line) => {
+        const pts = line.points;
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (let i = 1; i < pts.length; i++) {
+          ctx.lineTo(pts[i].x, pts[i].y);
+        }
+
+        const glow = 0.13 + 0.06 * Math.sin(time * 0.002 + line.phase);
+        ctx.strokeStyle = line.isGold
+          ? `rgba(212, 175, 55, ${glow})`
+          : `rgba(92, 225, 255, ${glow * 0.85})`;
+        ctx.lineWidth = 1.25;
+        ctx.stroke();
+
+        const start = pts[0];
+        const end = pts[pts.length - 1];
+        [start, end].forEach((node) => {
+          ctx.beginPath();
+          ctx.arc(node.x, node.y, 3, 0, Math.PI * 2);
+          ctx.fillStyle = line.isGold
+            ? `rgba(255, 240, 179, ${glow + 0.25})`
+            : `rgba(92, 225, 255, ${glow + 0.2})`;
+          ctx.fill();
+        });
+        ctx.restore();
+      });
+
+      if (circuitLines.length > 0 && energyPulses.length < 18 && Math.random() < 0.08) {
+        const randomLine = circuitLines[Math.floor(Math.random() * circuitLines.length)];
+        energyPulses.push(new EnergyPulse(randomLine, 0.009 + Math.random() * 0.007, false));
+      }
+
+      for (let i = energyPulses.length - 1; i >= 0; i--) {
+        const alive = energyPulses[i].update();
+        if (alive) {
+          energyPulses[i].draw();
+        } else {
+          energyPulses.splice(i, 1);
+        }
+      }
+    }
+
+    class Particle {
+      constructor(x, y, burst = false) {
+        this.x = x;
+        this.y = y;
+        const angle = Math.random() * Math.PI * 2;
+        const speed = burst
+          ? 2.5 + Math.random() * 11
+          : 0.22 + Math.random() * 0.75;
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed - (burst ? 1.5 : 0.35);
+        this.size = burst ? 2 + Math.random() * 4.5 : 1.2 + Math.random() * 2.6;
+        this.alpha = burst ? 1 : 0.25 + Math.random() * 0.55;
+        this.decay = burst ? 0.012 + Math.random() * 0.015 : 0.0015 + Math.random() * 0.0025;
+        this.color = Math.random() > 0.35 ? "255, 230, 128" : "212, 175, 55";
+        this.ambient = !burst;
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.vx *= 0.988;
+        this.vy *= 0.988;
+        this.alpha -= this.decay;
+
+        if (this.ambient && this.alpha <= 0.08) {
+          this.x = Math.random() * canvas.width;
+          this.y = canvas.height + 10;
+          this.vx = (Math.random() - 0.5) * 0.6;
+          this.vy = -(0.35 + Math.random() * 0.7);
+          this.alpha = 0.25 + Math.random() * 0.55;
+        }
+      }
+
+      draw() {
+        if (this.alpha <= 0) return;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${this.color}, ${this.alpha})`;
+        ctx.shadowColor = `rgba(255, 220, 105, ${this.alpha})`;
+        ctx.shadowBlur = 12;
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    class Shockwave {
+      constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        this.radius = 20;
+        this.maxRadius = Math.max(window.innerWidth, window.innerHeight) * 0.95;
+        this.alpha = 0.95;
+        this.lineWidth = 7;
+      }
+
+      update() {
+        this.radius += (this.maxRadius - this.radius) * 0.09 + 10;
+        this.alpha *= 0.94;
+        this.lineWidth *= 0.96;
+      }
+
+      draw() {
+        if (this.alpha <= 0.02) return;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(255, 236, 153, ${this.alpha})`;
+        ctx.lineWidth = Math.max(1, this.lineWidth);
+        ctx.shadowColor = "rgba(212, 175, 55, 0.85)";
+        ctx.shadowBlur = 26;
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    function spawnGoldBurst(x, y) {
+      shockwaves.push(new Shockwave(x, y));
+      shockwaves.push(new Shockwave(x, y));
+
+      circuitLines.forEach((line) => {
+        energyPulses.push(new EnergyPulse(line, 0.014, true));
+      });
+
+      for (let i = 0; i < 140; i++) {
+        particles.push(new Particle(x, y, true));
+      }
+    }
+
+    function animateFX(time = 0) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      drawCircuitNetwork(time);
+
+      const targetCount = isAmbientOnly ? 90 : 75;
+      if (particles.length < targetCount && Math.random() < 0.7) {
+        particles.push(
+          new Particle(Math.random() * canvas.width, Math.random() * canvas.height, false)
+        );
+      }
+
+      for (let i = shockwaves.length - 1; i >= 0; i--) {
+        shockwaves[i].update();
+        shockwaves[i].draw();
+        if (shockwaves[i].alpha <= 0.02) shockwaves.splice(i, 1);
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        particles[i].update();
+        particles[i].draw();
+        if (!particles[i].ambient && particles[i].alpha <= 0) particles.splice(i, 1);
+      }
+
+      requestAnimationFrame(animateFX);
+    }
+    requestAnimationFrame(animateFX);
+
+    let isTriggered = false;
+    let countdownTimers = [];
+
+    function clearAllTimers() {
+      countdownTimers.forEach(id => clearTimeout(id));
+      countdownTimers = [];
+    }
+
+    function triggerOpening(customX, customY) {
+      if (isTriggered) return;
+      isTriggered = true;
+
+      const rect = openBtn.getBoundingClientRect();
+      const originX = typeof customX === "number" ? customX : rect.left + rect.width / 2;
+      const originY = typeof customY === "number" ? customY : rect.top + rect.height / 2;
+
+      spawnGoldBurst(originX, originY);
+
+      mainStage.classList.add("hidden");
+      countdownOverlay.classList.add("active");
+
+      const totalSteps = CONFIG.countdownFrom;
+
+      for (let i = 0; i < totalSteps; i++) {
+        const currentNum = totalSteps - i;
+        const delay = i * CONFIG.stepIntervalMs;
+
+        const timerId = setTimeout(() => {
+          countdownNumber.classList.remove("pop");
+          void countdownNumber.offsetWidth;
+          countdownNumber.textContent = currentNum;
+          countdownNumber.classList.add("pop");
+
+          for (let p = 0; p < 28; p++) {
+            particles.push(
+              new Particle(window.innerWidth / 2, window.innerHeight / 2, true)
+            );
+          }
+        }, delay);
+
+        countdownTimers.push(timerId);
+      }
+
+      const finishDelay = totalSteps * CONFIG.stepIntervalMs;
+      const finishTimer = setTimeout(() => {
+        countdownOverlay.classList.remove("active");
+        chromeOverlay.classList.add("ambient-clean");
+        isAmbientOnly = true;
+        energyPulses = [];
+
+        spawnGoldBurst(window.innerWidth / 2, window.innerHeight / 2);
+
+        flashScreen.classList.remove("burst");
+        void flashScreen.offsetWidth;
+        flashScreen.classList.add("burst");
+
+        if (CONFIG.videoSrc) {
+          openingVideo.style.display = "block";
+          openingVideo.currentTime = 0;
+          openingVideo.play().catch(err => console.warn("Video play blocked:", err));
+        }
+      }, finishDelay);
+
+      countdownTimers.push(finishTimer);
+    }
+
+    function resetStage() {
+      clearAllTimers();
+      isTriggered = false;
+      isAmbientOnly = false;
+      chromeOverlay.classList.remove("ambient-clean");
+      countdownOverlay.classList.remove("active");
+      flashScreen.classList.remove("burst");
+      mainStage.classList.remove("hidden");
+
+      if (CONFIG.videoSrc) {
+        openingVideo.pause();
+        openingVideo.currentTime = 0;
+        openingVideo.style.display = "none";
+      }
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    // ตัวช่วยตรวจจับการแตะ 2 ครั้งติดกันบน iPad / Touch Screen
+    function attachDoubleTap(element, onDoubleTap) {
+      let lastTapTime = 0;
+      element.addEventListener("pointerdown", (e) => {
+        const now = Date.now();
+        if (now - lastTapTime <= CONFIG.doubleTapWindowMs) {
+          lastTapTime = 0;
+          onDoubleTap(e);
+        } else {
+          lastTapTime = now;
+        }
+      });
+    }
+
+    attachDoubleTap(secretOpenZone, () => {
+      triggerOpening();
+    });
+
+    attachDoubleTap(secretResetZone, () => {
+      resetStage();
+    });
+
+    openBtn.addEventListener("click", (e) => {
+      triggerOpening(e.clientX || undefined, e.clientY || undefined);
+    });
+
+    resetBtn.addEventListener("click", resetStage);
+    fullscreenBtn.addEventListener("click", toggleFullscreen);
+
+    window.addEventListener("keydown", (e) => {
+      if (e.code === "Space" || e.code === "Enter") {
+        e.preventDefault();
+        triggerOpening();
+      } else if (e.key === "r" || e.key === "R") {
+        resetStage();
+      } else if (e.key === "f" || e.key === "F") {
+        toggleFullscreen();
+      }
+    });
+  </script>
+</body>
+</html>
